@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görsel Kanıt İşaretleyici</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▣</span><span>Görsel Kanıt <strong>İşaretleyici</strong></span></div>
+    <label class="theme-switch"><input id="pink-theme" type="checkbox"><span>Pembe tema</span></label>
+  </header>
+  <main class="page">
+    <div class="intro">
+      <div><p class="eyebrow">GÖRSEL KANIT HAZIRLAMA ARACI</p><h1>Ürün fotoğrafındaki önemli bölgeleri işaretleyin.</h1><p class="subhead">Görseli açın, bir bölge çizin, açıklayın ve işaretlemeleri JSON olarak indirin.</p></div>
+      <div class="step-summary" aria-label="İş akışı"><span>01 <b>Görsel aç</b></span><i></i><span>02 <b>Bölge işaretle</b></span><i></i><span>03 <b>JSON indir</b></span></div>
+    </div>
+    <div class="toolbar card">
+      <div class="toolbar-left"><label class="button primary upload">Görsel aç<input id="image-input" type="file" accept="image/png,image/jpeg" class="visually-hidden"></label><button id="demo-button" class="button subtle" type="button">Sentetik örneği aç</button><span id="image-label" class="file-label"></span></div>
+      <div class="toolbar-right"><label class="button subtle upload">JSON içe aktar<input id="json-input" type="file" accept=".json,application/json" class="visually-hidden"></label><button id="export-button" class="button dark" type="button">JSON indir <span aria-hidden="true">↓</span></button></div>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <div class="workspace">
+      <section class="canvas-panel card" aria-labelledby="canvas-title">
+        <div class="panel-heading"><div><p class="eyebrow">01 / GÖRSEL ÜZERİNDE</p><h2 id="canvas-title">Kanıt alanı</h2></div><span id="dimensions" class="dimension-badge"></span></div>
+        <p class="hint">Yeni bölge için görsel üzerinde sürükleyin. Çizim kullanamıyorsanız sağdaki koordinat formunu doldurun.</p>
+        <div class="image-frame"><div id="image-stage" class="image-stage"><img id="photo" src="demo.svg" alt="Sentetik demo: şematik ürün ambalajı ve kalite kontrol detayları" draggable="false"><div id="overlay" class="overlay" aria-label="İşaretlenmiş bölgeler"></div><div id="draft" class="draft" hidden></div></div></div>
+        <div class="canvas-footer"><span><span class="legend-box"></span> İşaretlenmiş bölge</span><span id="image-info">Görsel tarayıcınızda işlenir.</span></div>
+      </section>
+      <aside class="side">
+        <section class="card form-card" aria-labelledby="form-title"><div class="panel-heading"><div><p class="eyebrow">02 / BÖLGE BİLGİLERİ</p><h2 id="form-title">Yeni bölge</h2></div><span id="selection-pill" class="pill">Yeni</span></div>
+          <form id="region-form" novalidate>
+            <label for="region-type">Bölge türü</label><select id="region-type"><option>parça</option><option>etiket</option><option>diğer</option></select>
+            <label for="region-note">Kısa not</label><textarea id="region-note" maxlength="240" rows="3" placeholder="Örn. Vida konumu veya etiket bilgisi"></textarea>
+            <div class="field-title">Koordinatlar <span>orijinal piksel</span></div>
+            <div class="coord-grid"><div><label for="coord-x">X</label><input id="coord-x" type="number" min="0" step="1" required></div><div><label for="coord-y">Y</label><input id="coord-y" type="number" min="0" step="1" required></div><div><label for="coord-w">Genişlik</label><input id="coord-w" type="number" min="1" step="1" required></div><div><label for="coord-h">Yükseklik</label><input id="coord-h" type="number" min="1" step="1" required></div></div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <div class="form-actions"><button id="save-button" class="button primary" type="submit">Bölge ekle</button><button id="cancel-button" class="button subtle" type="button" hidden>Seçimi kaldır</button></div>
+          </form>
+        </section>
+        <section class="card list-card" aria-labelledby="list-title"><div class="panel-heading"><div><p class="eyebrow">03 / İŞARETLEMELER</p><h2 id="list-title">Bölgeler</h2></div><span id="count" class="count">0</span></div><div id="region-list" class="region-list"></div></section>
+      </aside>
+    </div>
+    <footer>Bağımsız ürün tasarımı ve frontend projesi · Görseller sunucuya gönderilmez.</footer>
+  </main>
+</body>
+</html>
